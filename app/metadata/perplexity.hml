@@ -1,0 +1,56 @@
+kind: DataConnectorLink
+version: v1
+definition:
+  name: perplexity
+  url:
+    readWriteUrls:
+      read:
+        valueFromEnv: APP_PERPLEXITY_READ_URL
+      write:
+        valueFromEnv: APP_PERPLEXITY_WRITE_URL
+  headers:
+    Authorization:
+      valueFromEnv: APP_PERPLEXITY_AUTHORIZATION_HEADER
+  schema:
+    version: v0.1
+    schema:
+      scalar_types:
+        String:
+          representation:
+            type: string
+          aggregate_functions: {}
+          comparison_operators:
+            _eq:
+              type: equal
+      object_types:
+        PerplexityResponse:
+          fields:
+            references:
+              type:
+                type: array
+                element_type:
+                  type: named
+                  name: String
+            text:
+              type:
+                type: named
+                name: String
+      collections: []
+      functions:
+        - name: searchWithPerplexity
+          arguments:
+            query:
+              type:
+                type: named
+                name: String
+          result_type:
+            type: named
+            name: PerplexityResponse
+      procedures: []
+    capabilities:
+      version: 0.1.6
+      capabilities:
+        query:
+          variables: {}
+          nested_fields: {}
+        mutation: {}

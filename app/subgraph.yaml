@@ -1,0 +1,19 @@
+kind: Subgraph
+version: v2
+definition:
+  name: app
+  generator:
+    rootPath: .
+    namingConvention: none
+  includePaths:
+    - metadata
+  envMapping:
+    APP_PERPLEXITY_AUTHORIZATION_HEADER:
+      fromEnv: APP_PERPLEXITY_AUTHORIZATION_HEADER
+    APP_PERPLEXITY_READ_URL:
+      fromEnv: APP_PERPLEXITY_READ_URL
+    APP_PERPLEXITY_WRITE_URL:
+      fromEnv: APP_PERPLEXITY_WRITE_URL
+  connectors:
+    - path: connector/perplexity/connector.yaml
+      connectorLinkName: perplexity

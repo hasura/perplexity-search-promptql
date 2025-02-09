@@ -1,0 +1,56 @@
+---
+kind: ObjectType
+version: v1
+definition:
+  name: PerplexityResponse
+  fields:
+    - name: references
+      type: "[String!]!"
+    - name: text
+      type: String!
+  graphql:
+    typeName: PerplexityResponse
+    inputTypeName: PerplexityResponse_input
+  dataConnectorTypeMapping:
+    - dataConnectorName: perplexity
+      dataConnectorObjectType: PerplexityResponse
+
+---
+kind: TypePermissions
+version: v1
+definition:
+  typeName: PerplexityResponse
+  permissions:
+    - role: admin
+      output:
+        allowedFields:
+          - references
+          - text
+
+---
+kind: Command
+version: v1
+definition:
+  name: searchWithPerplexity
+  description: "Takes a query string, searches with Perplexity Sonar API and gives a response with references."
+  outputType: PerplexityResponse!
+  arguments:
+    - name: query
+      type: String!
+  source:
+    dataConnectorName: perplexity
+    dataConnectorCommand:
+      function: searchWithPerplexity
+  graphql:
+    rootFieldName: searchWithPerplexity
+    rootFieldKind: Query
+
+---
+kind: CommandPermissions
+version: v1
+definition:
+  commandName: searchWithPerplexity
+  permissions:
+    - role: admin
+      allowExecution: true
+
